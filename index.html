@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לולה, תפתחי❤️</title>
+    <style>
+        :root {
+            --pink-light: #fff0f6;
+            --pink-medium: #ffdeeb;
+            --pink-dark: #f06292;
+            --accent-color: #d81b60;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --heart-red: #ff4d6d;
+            --glow-color: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-medium) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* אפקט נצנוץ לרקע */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        /* מסך מעטפה */
+        #envelope-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, var(--pink-dark), var(--accent-color));
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; 
+            padding-top: 10vh; 
+            transition: all 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .envelope-title {
+            color: white;
+            margin-bottom: 5vh;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            animation: float 3s infinite ease-in-out;
+            z-index: 5001;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #ffffff;
+            border-radius: 0 0 15px 15px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            margin-top: 5vh;
+        }
+
+        .envelope:hover { transform: translateY(-10px) rotateX(10deg); }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: -100px; left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid #fff;
+            z-index: 2;
+            filter: drop-shadow(0 -5px 5px rgba(0,0,0,0.05));
+        }
+
+        .heart-seal {
+            font-size: 60px;
+            z-index: 10;
+            animation: beat 1.2s infinite;
+            filter: drop-shadow(0 0 15px var(--heart-red));
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -15%;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        @keyframes fall {
+            to { transform: translateY(115vh) rotate(360deg); }
+        }
+
+        .container {
+            z-index: 10;
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 60px rgba(240, 98, 146, 0.5);
+            border: 3px solid white;
+            max-width: 85%;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .main-img {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 40px;
+            margin-bottom: 25px;
+            border: 8px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .main-img:hover { transform: rotate(2deg) scale(1.02); }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 3rem;
+            margin-bottom: 30px;
+            font-weight: 900;
+            text-shadow: 3px 3px 0px white, 0 0 20px rgba(216, 27, 96, 0.2);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #2ecc71, #27ae60, #f1c40f);
+            background-size: 200% 200%;
+            animation: pulse 1.5s infinite, shimmer 3s infinite linear;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(46, 204, 113, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(46, 204, 113, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(46, 204, 113, 0.4); }
+        }
+
+        #noBtn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            transition: all 0.1s;
+        }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+            animation: particle-fade 0.8s ease-out forwards;
+        }
+
+        @keyframes particle-fade {
+            to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        #reasonsBtn {
+            background: linear-gradient(45deg, var(--accent-color), #8e44ad);
+            margin-top: 25px;
+            display: none;
+            width: 100%;
+            border: 2px solid white;
+        }
+
+        .success-screen { display: none; z-index: 2000; }
+
+        #reasonsModal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%; height: 80%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 3000;
+            border-radius: 40px;
+            box-shadow: 0 0 150px rgba(216, 27, 96, 0.6);
+            overflow: hidden;
+            border: 4px solid var(--pink-dark);
+        }
+
+        .modal-header {
+            background: var(--pink-dark);
+            color: white;
+            padding: 25px;
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #reasonsList {
+            height: calc(100% - 90px);
+            overflow-y: auto;
+            padding: 25px;
+            text-align: right;
+            background-image: linear-gradient(rgba(255,240,246,0.5) 1px, transparent 1px);
+            background-size: 100% 40px;
+        }
+
+        .reason-card {
+            background: white;
+            margin-bottom: 18px;
+            padding: 20px;
+            border-radius: 20px;
+            border-right: 10px solid var(--accent-color);
+            font-size: 1.3rem;
+            color: #333;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* כאן המרכוז שביקשת */
+        .full-screen-yes {
+            position: fixed !important;
+            top: 0 !important; 
+            left: 0 !important;
+            width: 100vw !important; 
+            height: 100vh !important;
+            border-radius: 0 !important;
+            z-index: 9999 !important;
+            display: flex !important;
+            align-items: center !important; /* מרכוז אנכי */
+            justify-content: center !important; /* מרכוז אופקי */
+            text-align: center !important;
+            font-size: 14vw !important;
+            background: linear-gradient(135deg, #2ecc71 0%, #1b5e20 100%) !important;
+            animation: none !important;
+            text-shadow: 0 0 50px rgba(255,255,255,0.5);
+            margin: 0 !important;
+        }
+    </style>
+</head>
+<body onclick="spawnParticle(event)">
+
+    <div id="envelope-screen">
+        <h2 class="envelope-title">ללולה שלי... ❤️</h2>
+        <div class="envelope" onclick="openEnvelope(event)">
+            <div class="heart-seal">❤️</div>
+        </div>
+        <p style="color:white; margin-top:40px; font-weight:bold; font-size: 1.3rem; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">לחצי כדי לפתוח את הלב שלי</p>
+    </div>
+
+    <div id="mainContent" class="container">
+        <img src="https://media.discordapp.net/attachments/1353768754189701130/1468995727580463261/CrT1x7M.png?ex=69860c62&is=6984bae2&hm=489bacd1adf04dcf1fd5206b51bbc59df57ddaec40ffce438fb7e05285624c6b&=&format=webp&quality=lossless" class="main-img" alt="Initial Image">
+        <h1>לולה תהיי האחת שלי? 💗</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showSuccess(event)">כן!</button>
+            <button id="noBtn" onclick="onNoClick(event)">את בטוחה?</button>
+        </div>
+    </div>
+
+    <div id="successScreen" class="success-screen container">
+        <img src="https://media.discordapp.net/attachments/1353768754189701130/1468985075386552400/PywXovi.gif?ex=69860276&is=6984b0f6&hm=b55ee249708bfe7b4559829137f0cdb9449b74a3a8df03ed3f09260ee2e0b4a2&=" class="main-img" alt="Success GIF">
+        <h1>יששש תודההההה 😍</h1>
+        <p style="font-size: 2rem; color: var(--accent-color); font-weight: bold;">אני אוהב אותך כלכך נסיכה שלי 👑</p>
+        <button id="reasonsBtn" onclick="openReasons(event)">✨ 100 סיבות למה אני אוהב אותך ✨</button>
+        <br>
+        <button onclick="location.reload()" style="background:none; color:grey; font-size: 0.9rem; margin-top:20px;">חזרי אחורה</button>
+    </div>
+
+    <div id="reasonsModal">
+        <div class="modal-header">
+            <span>הסיבות שלי... 💖</span>
+            <span style="cursor:pointer; background:rgba(255,255,255,0.2); padding:5px 20px; border-radius:15px;" onclick="closeReasons()">X</span>
+        </div>
+        <div id="reasonsList"></div>
+    </div>
+
+    <script>
+        let yesSize = 1.4;
+        let noClickCount = 0;
+
+        function openEnvelope(e) {
+            createExplosion(e.clientX, e.clientY, '#ff4d6d');
+            document.getElementById('envelope-screen').style.transform = 'translateY(-110vh)';
+            document.getElementById('envelope-screen').style.opacity = '0';
+        }
+
+        function createExplosion(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = '❤️';
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.fontSize = Math.random() * 20 + 10 + 'px';
+                const destX = (Math.random() - 0.5) * 250;
+                const destY = (Math.random() - 0.5) * 250;
+                p.style.setProperty('--x', destX + 'px');
+                p.style.setProperty('--y', destY + 'px');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 800);
+            }
+        }
+
+        function spawnParticle(e) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = '✨';
+            p.style.left = e.clientX + 'px';
+            p.style.top = e.clientY + 'px';
+            p.style.setProperty('--x', (Math.random() - 0.5) * 50 + 'px');
+            p.style.setProperty('--y', (Math.random() - 0.5) * 50 + 'px');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+
+        const fallingImages = [
+            "https://media.discordapp.net/attachments/1353768754189701130/1468985756994506833/wj88F9c.png?ex=69860318&is=6984b198&hm=01856b00e8773a53614c7a62b2724cd264758d18985a3d260867b61404330ed7&=&format=webp&quality=lossless",
+            "https://media.discordapp.net/attachments/1353768754189701130/1468985967221149696/HApNVpE.png?ex=6986034b&is=6984b1cb&hm=548f84ae3e8a800589cc7fbd1002c8b4f820b8b05c238937a4c95259aacfa75c&=&format=webp&quality=lossless&width=961&height=960",
+            "https://media.discordapp.net/attachments/1353768754189701130/1468986072221483241/cdIxFN8.png?ex=69860364&is=6984b1e4&hm=eccf3b87ace8f9d15f74607a431b1427ee0c20809d15b7037dd3c5fb32262661&=&format=webp&quality=lossless&width=960&height=960",
+            "https://media.discordapp.net/attachments/1353768754189701130/1468986229868597379/7ro8Dn0.png?ex=69860389&is=6984b209&hm=2e2fe6e016e85808b2e17d49a619f3647a7d0a66f912dc4af780c744f17a1eac&=&format=webp&quality=lossless",
+            "https://media.discordapp.net/attachments/1353768754189701130/1468986473771565210/ITn0RIB.png?ex=698603c3&is=6984b243&hm=5c4333930321c10ed6c814ca39464188c590477b8eecb7b21187c0fb639d0524&=&format=webp&quality=lossless&width=720&height=960",
+            "https://media.discordapp.net/attachments/1353768754189701130/1468986588301230278/r9R5F63.png?ex=698603df&is=6984b25f&hm=4f4c7d41cb759fde27fe399e324995a19d92b0695b48c65ed61c9ab5d83c73f1&=&format=webp&quality=lossless&width=960&height=960"
+        ];
+
+        // הוספתי עוד אפשרויות ל-No כמו שביקשת
+        const noPhrases = [
+            "את בטוחה?", "ממש בטוחה?", "חשבי שוב...", "אולי בכל זאת?", "לא כדאי לך!",
+            "את תתחרטי!", "תראי כמה אני חמוד", "לולה נווו", "אני אבכה!", "בבקשהההה",
+            "תלחצי על כן!", "אין לך ברירה!", "זה יגדל עוד!", "עדיין לא?", "אולי עכשיו?",
+            "טעות בלחצן!", "זה הלחצן הלא נכון", "נו באמת לולה!", "תני צ'אנס!", "אל תהיי קשה..."
+        ];
+
+        const reasons = [
+
+            "התחת והציצי שלך", "החיוך שלך", "איך שאת מבינה אותי בלי מילים",
+
+            "הלב הענק שלך שדואג לכולם", "היופי שלך", "העיניים המדהימות שלך",
+
+            "התמיכה האינסופית שלך בי", "איך שאת גורמת לי להרגיש בבית", "הריח המדהים שלך",
+
+            "הדרך שבה את נאמנה", "החוכמה שלך", "החום שלך", "איך שאת מצחיקה אותי",
+
+            "הביטחון שאת נותנת לי", "השאיפות שלך", "איך שאת לא מוותרת עליי", "החיבוקים שלך",
+
+            "לולה החכה ונחמדה שלי", "הטעם שלך במוסיקה", "הפגישות שלנו",
+
+            "הקול שלך", "הסטייל המיוחד שלך", "הקול המרגיע שלך", "איך שאת אוכלת (זה חמוד!)",
+
+            "השיער היפהההה שלך", "הנחישות שלך", "איך שאת הופכת כל רגע רגיל לטוב",
+
+            "הסבלנות שלך כלפיי", "איך שאת מאמינה בי יותר ממה שאני מאמין בעצמי", "ההודעות בוקר טוב שלך",
+
+            "ההודעות לילה טוב שלך", "איך שגורמת לי להרגיש", "הנאמנות שלך", "הכנות שלך",
+
+            "איך שאת מתלהבת מדברים קטנים", "הטעם שלך באוכל", "הזיכרון המדהים שלך", "איך שאת שמה לב לפרטים",
+
+            "הנדיבות שלך", "איך שאת גורמת לי לרצות להיות אדם טוב יותר", "העובדה שאת החברה הכי טובה שלי",
+
+            "הזיכרונות המשותפים שלנו", "הנוכחות שלך", "איך שאת מתלבשת יפה", "האומץ שלך",
+
+            "איך שאת תמיד יודעת מה להגיד", "העדינות שלך", "החיוך שלך", "איך שאת מתרגשת מסרטים",
+
+            "ההומור המיוחד שלנו", "העובדה שאת תמיד שם בשבילי", "איך שאת משלימה אותי", "השלווה שאת שלך",
+
+            "התשוקה שלך לדברים שאת אוהבת", "איך שאת מצחיקה", "היצירתיות שלך", "האור שיוצא שלך",
+
+            "העובדה שאת אחת ויחידה", "איך שאכפת לך ממנו", "הביטחון שלך", "המסירות שלך",
+
+            "איך שאת מפתיעה אותי", "ההודעות המצחיקות שאת שולחת", "את החלום של כל גבר",
+
+            "את כלכך חמודה אני כלכלך ❤️❤️❤️", "איך שאת אוהב מוסיקה מ שנות ה 90", "הצניעות שלך", "איך שאת מעריכה אותי",
+
+            "הדרך שבה את מתמודדת עם קשיים", "האופטימיות שלך", "איך שאת הופכת אותי למאושר",
+
+            "העניים הפאקינג כחולות היפות האלוווו", "איך שאת סומכת עליי", "העובדה שאת הכל בשבילי",
+
+            "איך שאת  אוהב לקרואאאא", "העדיפות שלך לדברים", "איך שאת מכירה אותי ממש טוב",
+
+            "הדרך שבה את גורמת לי לחייך בלי להתאמץ", "העובדה שאת תמיד מצליחה להפתיע אותי מחדש",
+
+            "איך שאת נראית כשאת קמה בבוקר", "הטוב שאת רואה בכולם", "המשמעות שנתת לי",
+
+            "הדרך שבה את אוהבת מוסיקה", "איך שאת אמרת לי כן", "העובדה שאת האחת שלי", "השלמות שלך",
+
+            "איך שאת עוזרת לי להחליט החלטות", "האמון שיש בינינו", "הריגוש שיש לי בכל פעם שאני רואה אותך",
+
+            "העובדה שאת לולה שלי", "איך שאת דואגת לכולם", "השקט שאני מרגיש כשאנחנו יחד",
+
+            "העובדה שאת לא דומה לאף אחת אחרת", "איך שאת גורמת לי להרגיש מיוחד", "האהבה שליייי",
+
+            "איך שאת מעודדת אותי כשאני בבאסה", "העובדה שאת הילדה שאני אוהב", "איך שאת תמיד יודעת להקשיב",
+
+             "את אתתתתת","את לולה שלי ואני אוהב אותך כלכך ו אני רוצה שאת תמיד תדעי את זה",
+
+        ];
+
+        while(reasons.length < 100) {
+            reasons.push("הסיבה ה-" + (reasons.length + 1) + ": שפשוט אין מישהי כמוך בעולם.");
+        }
+
+        function onNoClick(e) {
+            createExplosion(e.clientX, e.clientY, '#ff4d6d');
+            const noBtn = document.getElementById('noBtn');
+            noBtn.classList.add('shake');
+            setTimeout(() => noBtn.classList.remove('shake'), 400);
+
+            const yesBtn = document.getElementById('yesBtn');
+            yesSize += 0.8;
+            yesBtn.style.fontSize = yesSize + "rem";
+            yesBtn.style.padding = (yesSize * 10) + "px " + (yesSize * 22) + "px";
+
+            noBtn.innerText = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
+            noClickCount++;
+
+            if (yesSize > 14) {
+                yesBtn.classList.add('full-screen-yes');
+                yesBtn.innerText = "כןןןןןןןן! ❤️";
+            }
+        }
+
+        function showSuccess(e) {
+            createExplosion(e.clientX, e.clientY, '#2ecc71');
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            document.getElementById('reasonsBtn').style.display = 'inline-block';
+            for(let i=0; i<60; i++) setTimeout(createFallingItem, i * 60);
+        }
+
+        function openReasons(e) {
+            createExplosion(e.clientX, e.clientY, '#d81b60');
+            const list = document.getElementById('reasonsList');
+            if(list.innerHTML === "") {
+                reasons.forEach((text, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'reason-card';
+                    card.style.animationDelay = (index * 0.05) + 's';
+                    card.innerHTML = `<strong>${index + 1}.</strong> ${text}`;
+                    list.appendChild(card);
+                });
+            }
+            document.getElementById('reasonsModal').style.display = 'block';
+        }
+
+        function closeReasons() { document.getElementById('reasonsModal').style.display = 'none'; }
+
+        function createFallingItem() {
+            const item = document.createElement('img');
+            item.src = fallingImages[Math.floor(Math.random() * fallingImages.length)];
+            item.className = 'falling-item';
+            const duration = Math.random() * 3 + 2.5;
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.width = (Math.random() * 40 + 30) + "px";
+            item.style.animationDuration = duration + "s";
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+
+        setInterval(createFallingItem, 600);
+    </script>
+</body>
+</html>
